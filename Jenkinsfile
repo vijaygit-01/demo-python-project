@@ -26,9 +26,13 @@ pipeline {
     			sh '''
 				echo "$DOCKER_PASS" | docker login -u "$DOCKER_USER" --password-stdin
 			   '''
+			    sh '''
+	           echo "$DOCKER_PASS" | docker login -u "$DOCKER_USER"  --password-stdn
+	           docker push python-img
+	           docker logout
+	           '''
+			}
 		}
-	    }
+	   }
 	}
-
-}
 }
